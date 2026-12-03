@@ -6612,7 +6612,7 @@
         "apple_music": "https://embed.music.apple.com/us/album/278844317?i=278846724",
         "youtube": ""
       },
-      "commentary": "My first taste of My Morning Jacket was this poppy hit in 2006",
+      "commentary": "This was the first song by My Morning Jacket that stuck with me when I discovered them with the release of Z in 2006.",
       "tag_title": "",
       "tag_url": "",
       "audio_story": ""
@@ -7660,7 +7660,8 @@
         "origin:us": 1,
         "genre:synth-pop": 0.8,
         "genre:electronic": 0.6,
-        "char:8-bit": 0.9
+        "char:8-bit": 0.9,
+        "char:video-game": 0.7
       },
       "streaming": {
         "spotify": "https://open.spotify.com/embed/track/093fSSkc15YLYUth74pgQg",
@@ -11752,7 +11753,7 @@
         "apple_music": "https://embed.music.apple.com/us/album/300981120?i=300981127",
         "youtube": ""
       },
-      "commentary": "Beautiful song that has made me cry, I dunno why? Makes me think of 9/11. It was written and recorded just before it actually... I dunno. Sometimes you get messages?",
+      "commentary": "It's hard not to associate some of the lyrics with 9/11 given the time of its release but the song was written months and months prior. Spooky. Something in the shared field, I suppose.\n\nTweedy told Rolling Stone in 2001: \"There were a lot of eerie echoes of 9/11 that I heard on Yankee Hotel Foxtrot, maybe because some of the focus on that record was being introspective about America. I understood how people could hear that in it. The thing that’s much weirder for me is seeing it referred to as a record written about 9/11, which blows my mind — the album was ready to go by then. I don’t know what else to say about it other than I’m obviously very, very honored if anybody found any kind of consolation in that record, at that time or now.\"",
       "tag_title": "",
       "tag_url": "",
       "audio_story": ""
@@ -20452,7 +20453,7 @@
         "apple_music": "https://embed.music.apple.com/us/album/6797840335?i=6797840347",
         "youtube": ""
       },
-      "commentary": "",
+      "commentary": "Joe Hisaishi became well known for his scores for animated films in the 80s and 90s including Spirited Away, My Neighbor Totoro and Princess Mononoke. The Boy and the Heron was released in 2023 by Hayao Miyazaki who again turned to Hisaishi.\n\nThis piece comes out of a recomposing of that score. Hisaishi shared, “I usually create a suite based on a soundtrack in the same year as a film is released. This time I waited a little longer, and then decided to entirely rewrite the music for the concert hall. The Symphonic Suite is therefore a standalone piece, completely independent from the film.”",
       "tag_title": "",
       "tag_url": "",
       "audio_story": "",
@@ -20482,7 +20483,7 @@
         "apple_music": "https://embed.music.apple.com/us/album/1809896514?i=1809896517",
         "youtube": ""
       },
-      "commentary": "",
+      "commentary": "tripleS is a 25-member K-Pop group that usually release music and perform in smaller sub-units and coming together as a full group once or twice a year.\n\nThis one was produced by Monotree, a Korean songwriting house that reminds me of the pop craft of Swedish songwriters like Max Martin and his crew.\n\nBecause I surround myself with so much strange and experimental music this is enjoyable ear candy.",
       "tag_title": "",
       "tag_url": "",
       "audio_story": "",
@@ -20508,7 +20509,7 @@
         "apple_music": "https://embed.music.apple.com/us/album/6820577553?i=6820577562",
         "youtube": ""
       },
-      "commentary": "",
+      "commentary": "XG is a Japanese pop group who burst on the scene with songs like \"Shooting Star\" and \"Left Right\" in 2023. Since then, a few detours into other styles but this one from 2026 is a return to form.\n\nIt's 90s-R&B-coded-ear-candy, and if girl groups were still part of the Western pop meta, I think this song would have cross-over potential.",
       "tag_title": "",
       "tag_url": "",
       "audio_story": "",
@@ -20521,7 +20522,10 @@
         "energy:medium": 0.8,
         "texture:lush": 0.7,
         "era:modern": 1,
-        "origin:korea": 1
+        "origin:korea": 0.5,
+        "origin:japan": 1,
+        "char:japanese": 0.8,
+        "genre:j-pop": 0.9
       }
     },
     {
@@ -20534,7 +20538,7 @@
         "apple_music": "https://embed.music.apple.com/us/album/1189403816?i=1189403820",
         "youtube": ""
       },
-      "commentary": "",
+      "commentary": "The early 2000s were interested in machine/human and consciousness in a way that felt very sci-fi then, but super relevant now. This is like the Lips' \"Kid A\" and the production seems like a precursor to The Postal Service with its driving drum machines with that Fruity Loops sound.",
       "tag_title": "",
       "tag_url": "",
       "audio_story": "",
@@ -20551,7 +20555,8 @@
         "texture:lush": 0.6,
         "era:00s": 1,
         "origin:us": 1,
-        "char:oklahoma": 0.8
+        "char:oklahoma": 0.8,
+        "theme:artificial-intelligence": 1
       }
     },
     {
@@ -20564,7 +20569,7 @@
         "apple_music": "https://embed.music.apple.com/us/album/6812476961?i=6812477273",
         "youtube": ""
       },
-      "commentary": "",
+      "commentary": "This kicks off a short block of GTA VI songs that I've enjoyed. This one is a mash up of artists I love. I can't believe it's been 20 years since Justice spelled it out with \"D.A.N.C.E.\" I love the vibe on this one. It feels like it needs to be on a cassette.",
       "tag_title": "",
       "tag_url": "",
       "audio_story": "",
@@ -20582,7 +20587,8 @@
         "mood:dreamlike": 0.5,
         "texture:lush": 0.7,
         "era:modern": 1,
-        "origin:france": 1
+        "origin:france": 1,
+        "char:video-game": 1
       }
     },
     {
@@ -20595,7 +20601,7 @@
         "apple_music": "https://embed.music.apple.com/us/album/6812476961?i=6812477320",
         "youtube": ""
       },
-      "commentary": "",
+      "commentary": "Kali Uchis appeared on a Tyler, the Creator song I loved and then kept popping up into my radar with her own releases. This one stood out for me on the GTA VI soundtrack.",
       "tag_title": "",
       "tag_url": "",
       "audio_story": "",
@@ -20613,7 +20619,8 @@
         "texture:warm": 0.6,
         "texture:lush": 0.6,
         "era:modern": 1,
-        "origin:us": 1
+        "origin:us": 1,
+        "char:video-game": 1
       }
     },
     {
@@ -20640,7 +20647,15 @@
         "char:soundtrack": 0.6,
         "energy:high": 0.8,
         "mood:playful": 0.8,
-        "era:modern": 1
+        "era:modern": 1,
+        "char:video-game": 1,
+        "genre:house": 0.9,
+        "char:rowdy": 0.9,
+        "genre:experimental": 0.5,
+        "char:weird": 0.5,
+        "texture:noisy": 0.5,
+        "char:outsider": 0.4,
+        "mood:dark": 0.4
       }
     },
     {
@@ -20653,7 +20668,7 @@
         "apple_music": "https://embed.music.apple.com/us/album/1749926249?i=1749926250",
         "youtube": ""
       },
-      "commentary": "",
+      "commentary": "This entire record is fantastic and this one might be my favorite off of it. When I worked at a record shop we were obligated to hit a quota of holiday music. That felt lame at first, but it helped me discover this.",
       "tag_title": "",
       "tag_url": "",
       "audio_story": "",
@@ -20683,7 +20698,7 @@
         "apple_music": "https://embed.music.apple.com/us/album/1565211426?i=1565211528",
         "youtube": ""
       },
-      "commentary": "",
+      "commentary": "I'm not a huge Elvis fan or much of a Bright Eyes fan but somehow if you mash up the affect of Conor Oberst and this classic, I really, really enjoy it? I hope you do, too.",
       "tag_title": "",
       "tag_url": "",
       "audio_story": "",
@@ -20715,7 +20730,7 @@
         "apple_music": "https://embed.music.apple.com/us/album/1810776077?i=1810776334",
         "youtube": ""
       },
-      "commentary": "",
+      "commentary": "A soundtrack to optimism off a classic - Odyssey and Oracle. The whole album is so good!",
       "tag_title": "",
       "tag_url": "",
       "audio_story": "",

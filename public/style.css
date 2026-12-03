@@ -933,6 +933,7 @@ body.mode-show #show-service-pill-header {
   line-height: 1.5;
   display: inline-block;
   word-wrap: break-word;
+  white-space: pre-line;   /* a blank line in a story starts a new paragraph */
   clear: both;
 }
 

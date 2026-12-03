@@ -200,6 +200,7 @@ three-minute message near 2.9 MB. `T check` fails any file over the cap.
 - A spoken introduction is a first step of type `transmission` titled "Introduction",
   with `intro` left empty. `intro` text is only for an episode with no spoken opening.
 - Transmissions are titled "Transmission 1", "Transmission 2"… in order.
+- **Written instead of spoken:** give a song step `"messages": ["First paragraph.", "Second."]` and it prints under that song's player, one chat bubble per paragraph, after a pause (see "Written messages under songs" in `CLAUDE.md`). Efrain may supply these as text per song instead of audio. Keep the `intro` and `outro` for the opening and closing words. Fix obvious typos and strip invisible soft hyphens from pasted text, and tell Efrain what you changed. Efrain can also have a second version of each story edited for Explore's `commentary`; an editable-text-box page (an artifact) is a good way to collect those.
 - `short_title` is for titles whose important part gets cut off in the narrow playlist
   column, mostly classical.
 
