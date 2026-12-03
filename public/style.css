@@ -2013,6 +2013,13 @@ body.mode-show #show-next-btn {
   margin-bottom: 0;
 }
 
+/* Written messages under a song: the same bubbles as Explore (.message.assistant), in a
+   box that contains their floats so the stage scrolls them properly */
+.show-notes {
+  display: flow-root;
+  margin-top: 16px;
+}
+
 /* Intro / outro text and the first-visit service question */
 .show-text {
   font-size: 16px;

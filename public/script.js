@@ -2786,6 +2786,8 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
   let heldExplore     = [];      // Explore iframes detached while show mode is in front
   let heldExploreAudio = [];
   const typedText = new Set();   // text items already typed out once
+  const notesDone = new Set();   // song items whose written messages have finished printing once
+  let noteRun     = 0;           // bumped to cancel any messages still printing
   const txEmbeds  = new Map();   // item index → voice embed wrapper (kept so titles persist)
 
   const isShowPath = () => SHOW_PATHS.includes(window.location.pathname.replace(/\/+$/, '') || '/');
@@ -2881,6 +2883,7 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
     // It keeps its position, so coming back picks up where the listener left off.
     stageEl.querySelectorAll('.voice-embed').forEach(embed => (embed.pause ? embed.pause() : embed.stop && embed.stop()));
     resumeOnReturn = null;
+    noteRun++;   // stop any written messages that are still printing
     stageEl.replaceChildren();
   }
 
@@ -3040,6 +3043,66 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
     return form;
   }
 
+  // ── Written messages under a song ──────────────────────────────────────
+  // Efrain's thoughts on a song, printed under its player: a pause first, so the listener
+  // can press play, then one chat bubble per paragraph typing itself out at Explore's
+  // speed. Once a song's messages have been read they simply appear on a return visit.
+  const NOTE_START_DELAY = 3500;   // ms before the first message starts
+  const NOTE_GAP         = 1200;   // ms between messages
+  const NOTE_SPEED       = 20;     // ms per character, same as Explore
+
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+  // Types into a bubble, keeping the newest line in view inside the stage. Stops quietly
+  // as soon as `alive()` is false (the listener moved on). Text only, never HTML.
+  function typeNote(el, text, alive) {
+    return new Promise(resolve => {
+      let i = 0;
+      const tick = setInterval(() => {
+        if (!alive()) { clearInterval(tick); return resolve(); }
+        if (i < text.length) {
+          el.textContent += text[i++];
+          const stageBox = stageEl.getBoundingClientRect();
+          const bubbleBox = el.getBoundingClientRect();
+          if (bubbleBox.bottom > stageBox.bottom) stageEl.scrollTop += bubbleBox.bottom - stageBox.bottom + 8;
+        } else {
+          clearInterval(tick);
+          resolve();
+        }
+      }, NOTE_SPEED);
+    });
+  }
+
+  function printNotes(item) {
+    const box = document.createElement('div');
+    box.className = 'show-notes';
+    stageEl.appendChild(box);
+    const addBubble = () => {
+      const bubble = document.createElement('div');
+      bubble.className = 'message assistant';
+      box.appendChild(bubble);
+      return bubble;
+    };
+
+    if (notesDone.has(item)) {
+      item.messages.forEach(text => { addBubble().textContent = text; });
+      return;
+    }
+
+    const run = ++noteRun;
+    const alive = () => run === noteRun && stageEl.contains(box);
+    (async () => {
+      await wait(NOTE_START_DELAY);
+      for (let i = 0; i < item.messages.length; i++) {
+        if (i > 0) await wait(NOTE_GAP);
+        if (!alive()) return;
+        await typeNote(addBubble(), item.messages[i], alive);
+        if (!alive()) return;
+      }
+      notesDone.add(item);
+    })();
+  }
+
   function buildSongEmbed(item) {
     // Apple wins if preferred and available; otherwise fall back to whichever link exists
     const useApple = (getPlayerPref() === 'apple' && item.apple_music_url) || !item.spotify_url;
@@ -3112,8 +3175,10 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
     clearStage();
     const item = items[current];
     if (!item) return;
-    if (item.type === 'song') stageEl.appendChild(buildSongEmbed(item));
-    else if (item.type === 'transmission') {
+    if (item.type === 'song') {
+      stageEl.appendChild(buildSongEmbed(item));
+      if (item.messages && item.messages.length) printNotes(item);
+    } else if (item.type === 'transmission') {
       const wrapper = getTransmissionEmbed(current, item);
       stageEl.appendChild(wrapper);
       if (autoplay) wrapper.querySelector('.voice-embed').resume();
@@ -3510,6 +3575,7 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
     localStorage.removeItem(UNLOCK_KEY);
     localStorage.removeItem(NUDGE_KEY);
     typedText.clear();
+    notesDone.clear();
     txEmbeds.clear();
     if (episode) restoreProgress();
     syncSwitch();

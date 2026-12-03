@@ -20441,6 +20441,301 @@
         "char:los-angeles": 0.8,
         "char:california": 0.8
       }
+    },
+    {
+      "id": "0730",
+      "title": "Reincarnation",
+      "artist": "Joe Hisaishi & Royal Philharmonic Orchestra",
+      "year": 2026,
+      "streaming": {
+        "spotify": "https://open.spotify.com/embed/track/7jGlUZwJJ0xfGtnO2RCgum",
+        "apple_music": "https://embed.music.apple.com/us/album/6797840335?i=6797840347",
+        "youtube": ""
+      },
+      "commentary": "",
+      "tag_title": "",
+      "tag_url": "",
+      "audio_story": "",
+      "cluster": "C7",
+      "cluster_secondary": "C4",
+      "traits": {
+        "genre:modern-classical": 0.9,
+        "genre:classical": 0.6,
+        "char:cinematic": 0.9,
+        "char:soundtrack": 0.8,
+        "char:instrumental": 0.9,
+        "char:beautiful": 0.9,
+        "mood:dreamlike": 0.7,
+        "energy:low": 0.7,
+        "texture:lush": 0.8,
+        "era:modern": 0.4,
+        "origin:japan": 1
+      }
+    },
+    {
+      "id": "0731",
+      "title": "Are You Alive",
+      "artist": "tripleS",
+      "year": 2025,
+      "streaming": {
+        "spotify": "https://open.spotify.com/embed/track/0hRr7x68aApt0TX1AIAA9W",
+        "apple_music": "https://embed.music.apple.com/us/album/1809896514?i=1809896517",
+        "youtube": ""
+      },
+      "commentary": "",
+      "tag_title": "",
+      "tag_url": "",
+      "audio_story": "",
+      "cluster": "C10",
+      "traits": {
+        "genre:k-pop": 0.9,
+        "genre:electronic": 0.6,
+        "char:danceable": 0.9,
+        "energy:high": 0.9,
+        "mood:joyful": 0.8,
+        "era:modern": 1,
+        "texture:lush": 0.7,
+        "origin:korea": 1
+      }
+    },
+    {
+      "id": "0732",
+      "title": "DEPENDS",
+      "artist": "XG",
+      "year": 2026,
+      "streaming": {
+        "spotify": "https://open.spotify.com/embed/track/23rcMbTChRPIwtCycyb3E4",
+        "apple_music": "https://embed.music.apple.com/us/album/6820577553?i=6820577562",
+        "youtube": ""
+      },
+      "commentary": "",
+      "tag_title": "",
+      "tag_url": "",
+      "audio_story": "",
+      "cluster": "C10",
+      "traits": {
+        "genre:k-pop": 0.6,
+        "genre:r&b": 0.8,
+        "char:danceable": 0.8,
+        "mood:joyful": 0.6,
+        "energy:medium": 0.8,
+        "texture:lush": 0.7,
+        "era:modern": 1,
+        "origin:korea": 1
+      }
+    },
+    {
+      "id": "0733",
+      "title": "One More Robot / Sympathy 3000-21",
+      "artist": "The Flaming Lips",
+      "year": 2002,
+      "streaming": {
+        "spotify": "https://open.spotify.com/embed/track/1esrPCrpjJhubSqRtNz5Yw",
+        "apple_music": "https://embed.music.apple.com/us/album/1189403816?i=1189403820",
+        "youtube": ""
+      },
+      "commentary": "",
+      "tag_title": "",
+      "tag_url": "",
+      "audio_story": "",
+      "cluster": "C4",
+      "cluster_secondary": "C8",
+      "traits": {
+        "genre:electronic": 0.8,
+        "genre:psychedelic": 0.6,
+        "char:weird": 0.7,
+        "char:beautiful": 0.7,
+        "mood:melancholic": 0.6,
+        "mood:dreamlike": 0.6,
+        "energy:medium": 0.7,
+        "texture:lush": 0.6,
+        "era:00s": 1,
+        "origin:us": 1,
+        "char:oklahoma": 0.8
+      }
+    },
+    {
+      "id": "0734",
+      "title": "Flower In A Hurricane",
+      "artist": "Justice",
+      "year": 2026,
+      "streaming": {
+        "spotify": "https://open.spotify.com/embed/track/1bRWSJwUGWCsOih08iFFTV",
+        "apple_music": "https://embed.music.apple.com/us/album/6812476961?i=6812477273",
+        "youtube": ""
+      },
+      "commentary": "",
+      "tag_title": "",
+      "tag_url": "",
+      "audio_story": "",
+      "cluster": "C2",
+      "cluster_secondary": "C4",
+      "traits": {
+        "genre:electronic": 0.9,
+        "genre:dance": 0.8,
+        "genre:psychedelic": 0.5,
+        "char:danceable": 0.9,
+        "char:collaboration": 0.9,
+        "char:soundtrack": 0.6,
+        "energy:high": 0.8,
+        "mood:joyful": 0.7,
+        "mood:dreamlike": 0.5,
+        "texture:lush": 0.7,
+        "era:modern": 1,
+        "origin:france": 1
+      }
+    },
+    {
+      "id": "0735",
+      "title": "Largate",
+      "artist": "Kali Uchis & Helado Negro",
+      "year": 2026,
+      "streaming": {
+        "spotify": "https://open.spotify.com/embed/track/3g9MD1bGGHDCCB1CbWBhTM",
+        "apple_music": "https://embed.music.apple.com/us/album/6812476961?i=6812477320",
+        "youtube": ""
+      },
+      "commentary": "",
+      "tag_title": "",
+      "tag_url": "",
+      "audio_story": "",
+      "cluster": "C2",
+      "cluster_secondary": "C5",
+      "traits": {
+        "genre:r&b": 0.7,
+        "genre:latin": 0.5,
+        "genre:electronic": 0.4,
+        "char:collaboration": 0.8,
+        "char:soundtrack": 0.6,
+        "mood:romantic": 0.7,
+        "mood:dreamy": 0.7,
+        "energy:medium": 0.7,
+        "texture:warm": 0.6,
+        "texture:lush": 0.6,
+        "era:modern": 1,
+        "origin:us": 1
+      }
+    },
+    {
+      "id": "0736",
+      "title": "Only One",
+      "artist": "Fcukers",
+      "year": 2026,
+      "streaming": {
+        "spotify": "https://open.spotify.com/embed/track/2Df1qZun61Mrj4xo6ndtTy",
+        "apple_music": "https://embed.music.apple.com/us/album/6812476961?i=6812477315",
+        "youtube": ""
+      },
+      "commentary": "",
+      "tag_title": "",
+      "tag_url": "",
+      "audio_story": "",
+      "cluster": "C3",
+      "cluster_secondary": "C2",
+      "traits": {
+        "genre:electronic": 0.6,
+        "genre:dance": 0.6,
+        "char:danceable": 0.7,
+        "char:short": 0.6,
+        "char:soundtrack": 0.6,
+        "energy:high": 0.8,
+        "mood:playful": 0.8,
+        "era:modern": 1
+      }
+    },
+    {
+      "id": "0737",
+      "title": "Someday At Christmas",
+      "artist": "Stevie Wonder",
+      "year": 1967,
+      "streaming": {
+        "spotify": "https://open.spotify.com/embed/track/0OdTRhhGt8aq4UXh67CKQg",
+        "apple_music": "https://embed.music.apple.com/us/album/1749926249?i=1749926250",
+        "youtube": ""
+      },
+      "commentary": "",
+      "tag_title": "",
+      "tag_url": "",
+      "audio_story": "",
+      "cluster": "C5",
+      "cluster_secondary": "C8",
+      "traits": {
+        "genre:soul": 0.9,
+        "char:christmas": 1,
+        "mood:hopeful": 0.8,
+        "mood:tender": 0.7,
+        "char:beautiful": 0.8,
+        "texture:warm": 0.8,
+        "energy:low": 0.5,
+        "era:60s": 1,
+        "origin:us": 1,
+        "char:detroit": 0.8,
+        "char:michigan": 0.8
+      }
+    },
+    {
+      "id": "0738",
+      "title": "Blue Christmas",
+      "artist": "Bright Eyes",
+      "year": 2002,
+      "streaming": {
+        "spotify": "https://open.spotify.com/embed/track/5Tkq8xiWGkcnCoU9itcCBN",
+        "apple_music": "https://embed.music.apple.com/us/album/1565211426?i=1565211528",
+        "youtube": ""
+      },
+      "commentary": "",
+      "tag_title": "",
+      "tag_url": "",
+      "audio_story": "",
+      "cluster": "C6",
+      "cluster_secondary": "C8",
+      "traits": {
+        "genre:indie-folk": 0.8,
+        "genre:folk": 0.6,
+        "char:christmas": 1,
+        "char:covers": 0.9,
+        "char:intimate": 0.7,
+        "char:confessional": 0.6,
+        "mood:melancholic": 0.8,
+        "mood:longing": 0.5,
+        "texture:warm": 0.6,
+        "texture:lo-fi": 0.4,
+        "energy:low": 0.6,
+        "era:00s": 1,
+        "origin:us": 1
+      }
+    },
+    {
+      "id": "0739",
+      "title": "This Will Be Our Year",
+      "artist": "The Zombies",
+      "year": 1968,
+      "streaming": {
+        "spotify": "https://open.spotify.com/embed/track/0lsM3dkpJuMN2KYrGI1WLK",
+        "apple_music": "https://embed.music.apple.com/us/album/1810776077?i=1810776334",
+        "youtube": ""
+      },
+      "commentary": "",
+      "tag_title": "",
+      "tag_url": "",
+      "audio_story": "",
+      "cluster": "C8",
+      "cluster_secondary": "C4",
+      "traits": {
+        "genre:baroque-pop": 0.8,
+        "genre:psychedelic": 0.4,
+        "char:nostalgic": 0.9,
+        "char:beautiful": 0.8,
+        "char:vocal-harmony": 0.5,
+        "mood:hopeful": 0.8,
+        "mood:tender": 0.6,
+        "texture:warm": 0.7,
+        "energy:low": 0.5,
+        "era:60s": 1,
+        "origin:uk": 1,
+        "char:british": 0.6,
+        "char:1968": 0.9
+      }
     }
   ]
 }

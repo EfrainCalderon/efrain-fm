@@ -1,0 +1,123 @@
+{
+  "id": "2026-12",
+  "number": 3,
+  "edition": "December 2026",
+  "title": "Episode 03: As the lights blink faster and brighter",
+  "name": "As the lights blink faster and brighter",
+  "duration_minutes": 44,
+  "intro": "As the year wraps up, this month I'll share some songs that have been on repeat for me the last few weeks, and we will get to some of my favorite Christmas tunes, too!",
+  "start_label": "Play the first tune",
+  "outro": "Thanks for listening - I hope the end of 2026 is treating you well. I'll be back with a new episode the first Thursday of January – the 7th.",
+  "steps": [
+    {
+      "type": "song",
+      "song_id": "0730",
+      "messages": [
+        "Joe Hisaishi became well known for his scores for animated films in the 80s and 90s including Spirited Away, My Neighbor Totoro and Princess Mononoke. The Boy and the Heron was released in 2023 by Hayao Miyazaki who again turned to Hisaishi.",
+        "This piece comes out of a recomposing of that score. Hisaishi shared, “I usually create a suite based on a soundtrack in the same year as a film is released. This time I waited a little longer, and then decided to entirely rewrite the music for the concert hall. The Symphonic Suite is therefore a standalone piece, completely independent from the film.”",
+        "I think it's an excellent mood setter leading into the next track..."
+      ]
+    },
+    {
+      "type": "song",
+      "song_id": "0731",
+      "messages": [
+        "See what I did there with the titles?",
+        "Anyway, tripleS is a 25-member K-Pop group I've included in shows before. They usually release music and perform in smaller sub-units and coming together as a full group once or twice a year. (Think – Avengers) But I must have overlooked this one in 2025.",
+        "This song was produced by Monotree, a Korean songwriting house that reminds me of the pop craft of Swedish songwriters like Max Martin and his crew. I think that's the appeal of K-Pop for me and where the language barrier is a feature not a bug. I have no idea what's being said except for the stray word. However, because I surround myself with so much strange and experimental music this stuff is ear candy."
+      ]
+    },
+    {
+      "type": "song",
+      "song_id": "0732",
+      "messages": [
+        "K-Pop Adjacent, XG is a Japanese pop group who burst on the scene with songs like \"Shooting Star\" and \"Left Right\" in 2023. A differentiator being that their lyrics were in full English. Since then, a few detours into other styles. They just released this Nov 6 and it's a return to form, in my opinion.",
+        "It's 90s-R&B-coded-ear-candy, and if girl groups were still part of the Western pop meta, I think this song would have cross-over potential."
+      ]
+    },
+    {
+      "type": "song",
+      "song_id": "0733",
+      "messages": [
+        "The early 2000s were interested in machine/human and consciousness in a way that felt very sci-fi then, but is extremely different in 2026. This is like the Lips' \"Kid A\" and the production seems like a precursor to The Postal Service with its driving drum machines that have that Fruity Loops sound.",
+        "This kicks off a string of songs from bands I've seen live on New Years Eve shows. I remember seeing The Flaming Lips opening for another group with a song coming up at Madison Square Garden."
+      ]
+    },
+    {
+      "type": "song",
+      "song_id": "0239",
+      "messages": [
+        "This was the first song by My Morning Jacket that stuck with me when I discovered them with the release of Z in 2006. They're the band I've seen live the most and put on a great show in Madison Square Garden, too. (But that's not the show the Lips were on)",
+        "They covered soul classics, had a costume change into white suits and top hats, and played for like 3 hours. It was a fantastic way to kick in that new year."
+      ]
+    },
+    {
+      "type": "song",
+      "song_id": "0423",
+      "messages": [
+        "Wilco was headlining after The Flaming Lips opened for them. I thought Yankee Hotel Foxtrot was okay, but it wasn't until I heard \"Jesus, Etc.\" performed live that I really heard it.",
+        "It's hard not to associate some of the lyrics with 9/11 given the time of its release but the song was written months and months prior. Spooky. Something in the shared field, I suppose.",
+        "\"Our love - our love is all of God's money. Everyone is a burning sun\"",
+        "Tweedy told Rolling Stone in 2001: \"There were a lot of eerie echoes of 9/11 that I heard on Yankee Hotel Foxtrot, maybe because some of the focus on that record was being introspective about America. I understood how people could hear that in it. The thing that’s much weirder for me is seeing it referred to as a record written about 9/11, which blows my mind — the album was ready to go by then. I don’t know what else to say about it other than I’m obviously very, very honored if anybody found any kind of consolation in that record, at that time or now.\""
+      ]
+    },
+    {
+      "type": "song",
+      "song_id": "0337",
+      "messages": [
+        "New Jersey's own. I saw Mr. Leo at Maxwell's in Hoboken. This song feels the most ring-in-the-new-year-ish of his catalogue."
+      ]
+    },
+    {
+      "type": "song",
+      "song_id": "0734",
+      "messages": [
+        "This kicks off a short block of GTA VI songs that I've enjoyed. This one is a mash up of artists I love. I can't believe it's been 20 years since Justice spelled it out with \"D.A.N.C.E.\" I love the vibe on this one. It feels like it needs to be on a cassette."
+      ]
+    },
+    {
+      "type": "song",
+      "song_id": "0735",
+      "messages": [
+        "Kali Uchis appeared on a Tyler, the Creator song I loved and then kept popping up into my radar with her own releases. This one stood out for me on the game's soundtrack.",
+        "I swore the guy on this track was Devendra Banhart, but – nope. Though, they have collaborated before."
+      ]
+    },
+    {
+      "type": "song",
+      "song_id": "0736",
+      "messages": [
+        "This one is so much fun. I had not heard of Fcukers - but now I have to dig into their back catalogue."
+      ]
+    },
+    {
+      "type": "song",
+      "song_id": "0737",
+      "messages": [
+        "Let's get into a few Christmas songs. This entire record is fantastic and this one might be my favorite off of it. When I worked at a record shop we were obligated to hit a quota of holiday music. That felt lame at first, but it helped me discover this."
+      ]
+    },
+    {
+      "type": "song",
+      "song_id": "0738",
+      "messages": [
+        "I'm not a huge Elvis fan or much of a Bright Eyes fan but somehow if you mash up the affect of Conor Oberst and this classic, I really really enjoy it. I hope you do, too."
+      ]
+    },
+    {
+      "type": "song",
+      "song_id": "0739",
+      "messages": [
+        "A soundtrack to optimism off a classic - Odyssey and Oracle. What more is there to say? Listen to the whole album, it's so good!"
+      ]
+    },
+    {
+      "type": "song",
+      "song_id": "0409",
+      "messages": [
+        "A fitting end to the show and the year. This one would be played at the end of My Morning Jacket concerts, actually. I believe it was on a playlist of 100 songs the BBC would auto-play if there was a nuclear bomb dropped. It also ends Dr. Strangelove for that same reason.",
+        "What's a beautiful song for the fallout, though."
+      ]
+    }
+  ]
+}

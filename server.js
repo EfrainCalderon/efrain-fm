@@ -67,6 +67,14 @@ function explainPreviews(userAgent = '') {
 // =====================
 const EPISODES_DIR = path.join(__dirname, 'data', 'episodes');
 
+// A song step can carry Efrain's written thoughts, printed under the player one message per
+// paragraph. In the episode file give `messages` as a list of strings, or as one string
+// where blank lines separate the paragraphs.
+function parseStepMessages(value) {
+  const list = Array.isArray(value) ? value : (typeof value === 'string' ? value.split(/\n\s*\n/) : []);
+  return list.map(m => (typeof m === 'string' ? m.trim() : '')).filter(Boolean);
+}
+
 function loadEpisodes() {
   if (!fs.existsSync(EPISODES_DIR)) return [];
   const songsById = new Map(songsData.songs.map(s => [s.id, s]));
@@ -87,6 +95,7 @@ function loadEpisodes() {
             artist: song.artist,
             spotify_url: urls.spotify.includes('open.spotify.com') ? urls.spotify : '',
             apple_music_url: urls.apple_music,
+            messages: parseStepMessages(step.messages),
           };
         }
         if (step.type === 'transmission') {
@@ -485,6 +494,7 @@ const TRAIT_ALIASES = {
   'prog': 'genre:prog', 'prog rock': 'genre:prog', 'progressive rock': 'genre:prog',
   'elon musk': 'char:elon-musk', 'elon': 'char:elon-musk',
   'riot grrrl': 'genre:riot-grrrl', 'riot grrl': 'genre:riot-grrrl', 'riot girl': 'genre:riot-grrrl',
+  'christmas': 'char:christmas', 'xmas': 'char:christmas', 'christmas music': 'char:christmas', 'christmas songs': 'char:christmas', 'christmas song': 'char:christmas', 'christmas time': 'char:christmas', 'holiday music': 'char:christmas', 'holiday songs': 'char:christmas', 'festive': 'char:christmas',
 };
 
 // =====================
@@ -497,7 +507,7 @@ const TRAIT_ALIASES = {
 // char: tags that name one specific thing (an occasion, a sound, a quirk) and sit on
 // only a few songs. Like themes, they count triple in scoreSongs.
 const SPECIFIC_CHAR_TRAITS = new Set([
-  'rainy-day', 'dinner-party', 'drinking', 'closer', 'thanksgiving', 'bike-ride', 'autumn', 'headphones',
+  'rainy-day', 'dinner-party', 'drinking', 'closer', 'thanksgiving', 'christmas', 'bike-ride', 'autumn', 'headphones',
   'theremin', 'harpsichord', 'singing-saw', 'guitar-tapping', '8-bit', 'toy-instruments', 'melodica', 'guitar-solo',
   'overlapping-vocals', 'growl', 'muppet-voice', 'high-voice', 'spoken-word', 'nonsense', 'catchy', 'novelty',
   'dance-craze', 'siblings', 'soundtrack', 'abbey-road', 'garage-revival', 'queer', 'local-band',
@@ -803,7 +813,7 @@ Genre: "genre:punk", "genre:post-punk", "genre:garage", "genre:krautrock", "genr
 Era: "era:50s", "era:60s", "era:70s", "era:80s", "era:90s", "era:00s", "era:modern"
 Character: "char:outsider", "char:political", "char:intimate", "char:beautiful", "char:late-night", "char:danceable", "char:nostalgic", "char:weird", "char:heavy", "char:cinematic", "char:literate", "char:acoustic", "char:ethereal", "char:hazy", "char:driving", "char:angular", "char:eccentric", "char:narrative", "char:confessional", "char:existential", "char:duet", "char:vocal-harmony", "char:slow-burn", "char:sweet", "char:bittersweet", "char:cool", "char:abstract", "char:wes-anderson", "char:hawaiian", "char:children", "char:instrumental", "char:satirical", "char:emo", "char:anthemic", "char:campy", "char:creepy", "char:haunting", "char:mysterious", "char:swagger", "char:tearjerker", "char:guilty-pleasure", "char:girl-band", "char:jazzy", "char:multi-part", "char:short", "char:samples", "char:covers", "char:ritual", "char:witty", "char:catchy", "char:spoken-word", "char:nonsense", "char:novelty", "char:rowdy", "char:druggy", "char:growl", "char:high-voice", "char:female-vocals", "char:overlapping-vocals", "char:queer", "char:siblings", "char:live", "char:soundtrack", "char:deep-cut", "char:ahead-of-its-time", "char:local-band", "char:garage-revival", "char:dance-craze", "char:muppet-voice", "char:abbey-road", "char:1968"
 Theme (what the song is about — use when the request is about a subject): "theme:travel", "theme:war", "theme:rejection", "theme:anti-love", "theme:falling-in-love", "theme:empowerment", "theme:friendship", "theme:family", "theme:youth", "theme:high-school", "theme:grief", "theme:despair", "theme:dreams", "theme:halloween", "theme:monsters", "theme:violence", "theme:weed", "theme:showbiz", "theme:pop-culture", "theme:sports", "theme:history", "theme:ufo", "theme:accident", "theme:survival", "theme:bragging", "theme:hipsters", "theme:empire", "theme:getting-older", "theme:change", "theme:philosophy", "theme:exes", "theme:nature", "theme:sobriety", "theme:crush", "theme:bros", "theme:drugs", "theme:artists", "theme:childhood", "theme:flirting", "theme:city-life", "theme:summer", "theme:bad-relationship", "theme:devotion"
-Occasion (when you'd play it): "char:rainy-day", "char:dinner-party", "char:drinking", "char:closer", "char:interlude", "char:late-night", "char:thanksgiving", "char:bike-ride", "char:autumn", "char:headphones"
+Occasion (when you'd play it): "char:rainy-day", "char:dinner-party", "char:drinking", "char:closer", "char:interlude", "char:late-night", "char:thanksgiving", "char:christmas", "char:bike-ride", "char:autumn", "char:headphones"
 Sound (a specific instrument or technique): "char:theremin", "char:harpsichord", "char:singing-saw", "char:guitar-tapping", "char:strings", "char:8-bit", "char:toy-instruments", "char:melodica", "char:guitar-solo", "texture:piano"
 Place (a city or scene — use when the request names one): "char:new-york", "char:brooklyn", "char:nj", "char:philly", "char:baltimore", "char:dc", "char:boston", "char:chicago", "char:detroit", "char:minneapolis", "char:los-angeles", "char:san-francisco", "char:seattle", "char:portland", "char:austin", "char:texas", "char:memphis", "char:nashville", "char:atlanta", "char:athens-ga", "char:miami", "char:elephant-6". Return the place on its own: "a band from Detroit" → ["char:detroit"]; "something from the Bay Area" → ["char:san-francisco"]
 US state (every artist with a city tag also carries its state, so a state request reaches them): "char:arizona", "char:arkansas", "char:california", "char:florida", "char:georgia", "char:illinois", "char:indiana", "char:kentucky", "char:maryland", "char:massachusetts", "char:michigan", "char:minnesota", "char:missouri", "char:new-hampshire", "char:new-york-state", "char:north-carolina", "char:ohio", "char:oklahoma", "char:oregon", "char:pennsylvania", "char:tennessee", "char:virginia", "char:washington", "char:west-virginia", "char:wisconsin", "char:long-island". Return the state on its own: "California bands" → ["char:california"]; "anything from Ohio" → ["char:ohio"]. "New York" by itself means the city ("char:new-york"); use "char:new-york-state" only for "New York State" or "upstate". "Washington" by itself means the state; "DC" is "char:dc"
@@ -843,7 +853,7 @@ SITUATIONAL MAPPINGS:
 - "girl band", "all-female band" → ["char:girl-band"]
 - "something to feel badass", "swagger" → ["char:swagger"]
 - "Elon Musk", "something Elon would like", "Elon's ex" → ["char:elon-musk"] (and nothing else; he is not a musician, so "artist" stays null)
-- "a bike ride", "going cycling" → ["char:bike-ride"]; "autumn", "a fall day", "sweater weather" → ["char:autumn"]; "thanksgiving" → ["char:thanksgiving"] (and nothing else); "something for headphones" → ["char:headphones"]. Each of these on its own, with nothing added
+- "a bike ride", "going cycling" → ["char:bike-ride"]; "autumn", "a fall day", "sweater weather" → ["char:autumn"]; "thanksgiving" → ["char:thanksgiving"] (and nothing else); "christmas", "holiday music", "something festive" → ["char:christmas"] (and nothing else); "something for headphones" → ["char:headphones"]. Each of these on its own, with nothing added
 - "songs from 1968" → ["char:1968"]; "the Strokes era", "early 2000s 'the' bands", "garage rock revival" → ["char:garage-revival"]
 - "a female singer", "women singing" → ["char:female-vocals"]; "falsetto", "a high voice" → ["char:high-voice"]; "gravelly voice", "growling" → ["char:growl"]
 - "getting older", "not being cool anymore" → ["theme:getting-older"]; "thinking about my ex" → ["theme:exes"]; "I have a crush" → ["theme:crush"]; "songs about drugs" → ["theme:drugs"] (weed is "theme:weed"); "staying sober", "straight edge" → ["theme:sobriety"]
@@ -1034,7 +1044,6 @@ function generateNoMatchResponse(userMessage) {
   const quick = [
     [/\bpolka\b/i, "No polka in here, sorry."],
     [/\bbluegrass\b/i, "Nothing with a banjo unfortunately."],
-    [/\bchristmas|holiday\b/i, "No holiday music in this collection."],
     [/\bkaraoke\b/i, "This isn't a karaoke spot."],
     [/\bnational\s*anthem\b/i, "Nope."],
   ];
@@ -1984,7 +1993,6 @@ app.post('/api/chat', async (req, res) => {
     // Hardcoded genre no-match guards — genres we genuinely don't have
     const HARD_NO_MATCH = [
       [/\b(bluegrass|banjo|appalachian)\b/i, "No bluegrass in here — closest I have is some folk and country."],
-      [/\b(christmas|holiday|xmas|festive)\b/i, "No holiday music in this collection."],
       [/\b(polka)\b/i, "No polka in here, sorry."],
       [/\b(karaoke)\b/i, "This isn't a karaoke spot."],
     ];
