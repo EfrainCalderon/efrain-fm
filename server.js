@@ -118,6 +118,7 @@ function loadEpisodes() {
         intro: raw.intro || '',
         start_label: raw.start_label || '',   // footer button before the first song; blank = "Drop the needle"
         outro: raw.outro || '',
+        next_episode: /^\d{4}-\d{2}-\d{2}$/.test(raw.next_episode || '') ? raw.next_episode : '',   // optional date override for the picker's "next episode" row
         song_count: steps.filter(s => s.type === 'song').length,
         steps,
       });
@@ -2251,10 +2252,25 @@ app.get('/api/groove-keystones', (req, res) => {
 // /api/show returns the current (newest) episode with song details filled in.
 // /show and /episode serve the same page as / — the frontend opens in show mode.
 // =====================
+// With no `id` it returns the newest episode; with `?id=2026-11` that episode, if there is one.
 app.get('/api/show', (req, res) => {
   if (!episodes.length) return res.status(404).json({ error: 'No episode available.' });
+  const wanted = typeof req.query.id === 'string' ? req.query.id : '';
+  const found = wanted ? episodes.find(e => e.id === wanted) : episodes[0];
+  if (!found) return res.status(404).json({ error: 'No such episode.' });
   // notes: whether listener notes can actually be delivered, so the form only shows when they can
-  res.json({ ...episodes[0], notes: Boolean(process.env.RESEND_API_KEY && process.env.NOTIFY_EMAIL) });
+  res.json({ ...found, notes: Boolean(process.env.RESEND_API_KEY && process.env.NOTIFY_EMAIL) });
+});
+
+// The episode picker's list, newest first: just what a row needs, none of the steps.
+app.get('/api/episodes', (req, res) => {
+  res.json({
+    episodes: episodes.map(e => ({
+      id: e.id, number: e.number, edition: e.edition, title: e.title, name: e.name,
+      duration_minutes: e.duration_minutes, song_count: e.song_count,
+    })),
+    next_episode: episodes.length ? episodes[0].next_episode : '',
+  });
 });
 
 app.get(['/show', '/episode'], (req, res) => {

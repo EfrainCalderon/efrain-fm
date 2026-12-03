@@ -2758,6 +2758,7 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
   const durationEl    = document.getElementById('show-duration');
   const editionEl     = document.getElementById('show-edition');
   const titleEl       = document.getElementById('show-title');
+  const episodesBtn   = document.getElementById('show-episodes-btn');
   const modeSwitch      = document.getElementById('mode-switch');
   const modeSwitchIcon  = document.getElementById('mode-switch-icon');
   const modeSwitchLabel = document.getElementById('mode-switch-label');
@@ -2776,8 +2777,11 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
   const ICON_SOURCE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>';
 
   let active          = false;   // is show mode in front?
-  let episode         = null;
+  let episode         = null;    // the episode loaded in Show (the newest on arrival, or whichever was picked)
   let episodePromise  = null;
+  let episodeList     = [];      // every episode, newest first, for the picker
+  let nextEpisodeDate = '';      // optional "YYYY-MM-DD" from the newest episode's file
+  const episodeCache  = new Map();   // id → full episode, so switching back is instant
   let items           = [];      // intro + episode steps + outro
   let reached         = 1;       // how many items have been revealed
   let current         = 0;       // which revealed item is loaded
@@ -2793,6 +2797,17 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
   const isShowPath = () => SHOW_PATHS.includes(window.location.pathname.replace(/\/+$/, '') || '/');
 
   // ── Episode + progress ─────────────────────────────────────────────────
+  // Builds the running order for an episode: intro text, its steps, then the final message
+  function applyEpisode(data) {
+    episode = data;
+    items = [];
+    if (data.intro) items.push({ type: 'intro', title: 'Intro', artist: 'Efrain', text: data.intro });
+    items.push(...data.steps);
+    if (data.outro) items.push({ type: 'outro', title: 'Final message', artist: 'Efrain', text: data.outro });
+    restoreProgress();
+  }
+
+  // Arriving always loads the newest episode; the picker can then switch to an older one
   function loadEpisode() {
     if (!episodePromise) {
       episodePromise = fetch('/api/show')
@@ -2801,12 +2816,9 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
           return res.json();
         })
         .then(data => {
-          episode = data;
-          items = [];
-          if (data.intro) items.push({ type: 'intro', title: 'Intro', artist: 'Efrain', text: data.intro });
-          items.push(...data.steps);
-          if (data.outro) items.push({ type: 'outro', title: 'Final message', artist: 'Efrain', text: data.outro });
-          restoreProgress();
+          episodeCache.set(data.id, data);
+          applyEpisode(data);
+          loadEpisodeList();
           return data;
         })
         .catch(err => { episodePromise = null; throw err; });
@@ -2814,21 +2826,44 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
     return episodePromise;
   }
 
+  // The picker's list. Failing quietly is fine: with no list there is no picker button.
+  function loadEpisodeList() {
+    fetch('/api/episodes')
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (!data || !Array.isArray(data.episodes)) return;
+        episodeList = data.episodes;
+        nextEpisodeDate = data.next_episode || '';
+        if (episode) renderControls();
+      })
+      .catch(() => {});
+  }
+
+  // Progress is kept per episode: { "2026-11": { reached, current }, "2026-12": { … } }.
+  // Earlier versions kept a single episode as { id, reached, current }; read that too.
+  function readProgressMap() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY));
+      if (!saved || typeof saved !== 'object') return {};
+      if (typeof saved.id === 'string') return { [saved.id]: { reached: saved.reached, current: saved.current } };
+      return saved;
+    } catch { return {}; }
+  }
+
   function restoreProgress() {
     reached = 1;
     current = 0;
-    try {
-      const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY));
-      // A different episode id means a new month — start fresh
-      if (saved && saved.id === episode.id) {
-        reached = Math.min(Math.max(1, saved.reached | 0), items.length);
-        current = Math.min(Math.max(0, saved.current | 0), reached - 1);
-      }
-    } catch { /* corrupt or missing — start fresh */ }
+    const saved = readProgressMap()[episode.id];
+    if (saved) {
+      reached = Math.min(Math.max(1, saved.reached | 0), items.length);
+      current = Math.min(Math.max(0, saved.current | 0), reached - 1);
+    }
   }
 
   function saveProgress() {
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify({ id: episode.id, reached, current }));
+    const map = readProgressMap();
+    map[episode.id] = { reached, current };
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(map));
   }
 
   const songNumber   = index => items.slice(0, index + 1).filter(i => i.type === 'song').length;
@@ -3248,6 +3283,8 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
     // "Apple Music" spelled out is the longest label; the phone header drops the icon for it
     headerPill.classList.toggle('is-long', service !== 'spotify' && !ON_APPLE_DEVICE);
 
+    episodesBtn.hidden = episodeList.length < 2;
+
     nextBtn.textContent = nextLabel();
     // The final message is the end state: no footer button under it. The header's
     // Explore button is the way on, and nothing competes with the message and the note.
@@ -3367,6 +3404,158 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
 
   headerPill.addEventListener('click', openPicker);
 
+  // ── Episode picker ─────────────────────────────────────────────────────
+  // "Episodes" in the masthead opens a list of every episode, newest first, each with its
+  // number, name, month and total running time. (No listening progress is shown.) Picking
+  // one swaps the episode in place; the address stays /show, which always opens the newest.
+  // Giving each episode its own address is a possible later project (see CLAUDE.md).
+  let sheetEl = null;
+  let sheetReturnFocus = null;
+
+  const monthYear = id => {
+    const m = /^(\d{4})-(\d{2})$/.exec(id || '');
+    return m ? new Date(Number(m[1]), Number(m[2]) - 1, 1).toLocaleString('en-US', { month: 'short', year: 'numeric' }) : '';
+  };
+
+  // "2026-12" → the first Thursday of the following month (Efrain's release day)
+  function firstThursdayAfter(id) {
+    const m = /^(\d{4})-(\d{2})$/.exec(id || '');
+    if (!m) return null;
+    const d = new Date(Number(m[1]), Number(m[2]), 1);   // the month index is 0-based, so this is the next month
+    while (d.getDay() !== 4) d.setDate(d.getDate() + 1);
+    return d;
+  }
+
+  // The "next episode" row. Once its date has passed with no new episode it disappears,
+  // rather than keep promising something that did not happen.
+  function nextEpisodeInfo() {
+    const latest = episodeList[0];
+    if (!latest || !latest.number) return null;
+    const override = /^(\d{4})-(\d{2})-(\d{2})$/.exec(nextEpisodeDate);
+    const date = override ? new Date(+override[1], +override[2] - 1, +override[3]) : firstThursdayAfter(latest.id);
+    if (!date) return null;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return date < today ? null : { number: latest.number + 1, date };
+  }
+
+  const pad2 = n => String(n).padStart(2, '0');
+
+  function openEpisodeSheet() {
+    if (sheetEl || episodeList.length < 2) return;
+    sheetReturnFocus = document.activeElement;
+
+    const scrim = document.createElement('div');
+    scrim.id = 'episode-sheet-scrim';
+    scrim.addEventListener('click', (e) => { if (e.target === scrim) closeEpisodeSheet(); });
+
+    const sheet = document.createElement('div');
+    sheet.id = 'episode-sheet';
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-labelledby', 'episode-sheet-title');
+
+    const head = document.createElement('div');
+    head.className = 'episode-sheet__head';
+    const title = document.createElement('h2');
+    title.id = 'episode-sheet-title';
+    title.textContent = 'Episodes';
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'episode-sheet__close';
+    close.setAttribute('aria-label', 'Close');
+    close.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    close.addEventListener('click', closeEpisodeSheet);
+    head.append(title, close);
+
+    const list = document.createElement('div');
+    list.className = 'episode-sheet__list';
+
+    const next = nextEpisodeInfo();
+    if (next) {
+      const row = document.createElement('div');
+      row.className = 'episode-row episode-row--next';
+      row.innerHTML = '<span class="episode-row__num"></span><span class="episode-row__text"><span class="episode-row__name"></span><span class="episode-row__sub"></span></span><span class="episode-row__time"></span>';
+      row.querySelector('.episode-row__num').textContent = `EP. ${pad2(next.number)}`;
+      row.querySelector('.episode-row__name').textContent = 'Next episode';
+      row.querySelector('.episode-row__sub').textContent = next.date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+      list.appendChild(row);
+    }
+
+    episodeList.forEach((ep) => {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'episode-row';
+      if (episode && ep.id === episode.id) row.setAttribute('aria-current', 'true');
+      row.innerHTML = '<span class="episode-row__num"></span><span class="episode-row__text"><span class="episode-row__name"></span><span class="episode-row__sub"></span></span><span class="episode-row__time"></span>';
+      row.querySelector('.episode-row__num').textContent = ep.number ? `EP. ${pad2(ep.number)}` : 'EP.';
+      row.querySelector('.episode-row__name').textContent = ep.name || ep.title;
+      row.querySelector('.episode-row__sub').textContent = monthYear(ep.id) || ep.edition;
+      row.querySelector('.episode-row__time').textContent = ep.duration_minutes ? `${ep.duration_minutes} min` : '';
+      row.addEventListener('click', () => {
+        closeEpisodeSheet();
+        switchEpisode(ep.id);
+      });
+      list.appendChild(row);
+    });
+
+    sheet.append(head, list);
+    scrim.appendChild(sheet);
+    document.body.appendChild(scrim);
+    sheetEl = scrim;
+    episodesBtn.setAttribute('aria-expanded', 'true');
+
+    // Keep Tab inside the dialog
+    sheet.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const focusable = [...sheet.querySelectorAll('button')];
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    requestAnimationFrame(() => requestAnimationFrame(() => scrim.classList.add('is-in')));
+    (sheet.querySelector('[aria-current="true"]') || close).focus({ preventScroll: true });
+  }
+
+  function closeEpisodeSheet() {
+    if (!sheetEl) return;
+    const el = sheetEl;
+    sheetEl = null;
+    el.classList.remove('is-in');
+    setTimeout(() => el.remove(), 200);
+    episodesBtn.setAttribute('aria-expanded', 'false');
+    if (sheetReturnFocus && sheetReturnFocus.isConnected) sheetReturnFocus.focus({ preventScroll: true });
+    sheetReturnFocus = null;
+  }
+
+  episodesBtn.addEventListener('click', openEpisodeSheet);
+
+  // Swap the episode in place. Anything playing or printing is stopped first (clearStage
+  // pauses a transmission and cancels written messages); each episode keeps its own place.
+  async function switchEpisode(id) {
+    if (!episode || id === episode.id) return;
+    let data = episodeCache.get(id);
+    if (!data) {
+      try {
+        const res = await fetch(`/api/show?id=${encodeURIComponent(id)}`);
+        if (!res.ok) throw new Error('No such episode');
+        data = await res.json();
+        episodeCache.set(id, data);
+      } catch { return; }   // stay where we are
+    }
+    clearStage();
+    typedText.clear();
+    notesDone.clear();
+    txEmbeds.clear();
+    applyEpisode(data);
+    lastRendered = -1;
+    listCollapsed = false;
+    render({ autoplay: false });
+    stageEl.scrollTop = 0;
+    syncSwitch();
+  }
+
   // ── Keeping the hidden mode quiet ──────────────────────────────────────
   // Spotify/Apple embeds can't be paused from outside, so the only way to stop one is to
   // take it off the page. Detached iframes reload from the start when put back.
@@ -3459,6 +3648,7 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
         .catch(() => { if (active) renderUnavailable(); });
     } else {
       closePicker();
+      closeEpisodeSheet();
       leaveStage();
       releaseExploreMedia();
     }
@@ -3492,10 +3682,7 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
   function nudgeSpent() {
     if (!episode) return true;
     if (localStorage.getItem(NUDGE_KEY) === episode.id) return true;
-    try {
-      const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY));
-      return Boolean(saved && saved.id === episode.id);
-    } catch { return false; }
+    return Boolean(readProgressMap()[episode.id]);
   }
   const spendNudge = () => { if (episode) localStorage.setItem(NUDGE_KEY, episode.id); };
 
@@ -3565,7 +3752,11 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
     afterSong() { if (!active) nudgeWhenQuiet(NUDGE_SONG_MS); },
   };
 
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nudgeEl) hideNudge(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (sheetEl) closeEpisodeSheet();
+    else if (nudgeEl) hideNudge();
+  });
   window.addEventListener('popstate', () => setMode(isShowPath() ? 'show' : 'explore', { push: false }));
 
   // Used by the /show and /show-reset commands

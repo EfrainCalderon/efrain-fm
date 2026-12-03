@@ -2258,7 +2258,10 @@ body.mode-show.show-picking #show-next-btn {
 #groove-map-btn:focus-visible,
 #show-service-pill-header:focus-visible,
 .show-row:focus-visible,
-#show-next-btn:focus-visible {
+#show-next-btn:focus-visible,
+.show-edition-btn:focus-visible,
+.episode-row:focus-visible,
+.episode-sheet__close:focus-visible {
   outline: 2px solid var(--input-focus-border);
   outline-offset: 2px;
 }
@@ -2444,4 +2447,173 @@ body.mode-show.show-picking #show-next-btn {
     grid-column: 2;
     grid-row: 4;
   }
+}
+
+/* ── Episode picker ──
+   "Episodes" sits at the right of the masthead's label line (only when there is more than
+   one episode) and opens a list. A bottom sheet on phones, a centred card on desktop.
+   Rows use the 8px small-control corner and the same fills as the playlist rows. */
+.show-edition-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.show-edition-btn {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  color: var(--show-muted-strong);
+  background: var(--live-tag-bg);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.show-edition-btn::after {   /* 44px tap area around the small chip */
+  content: '';
+  position: absolute;
+  inset: -12px -6px;
+}
+
+.show-edition-btn:hover { background: var(--live-tag-hover-bg); }
+.show-edition-btn:active { background: var(--live-tag-active-bg); }
+
+#episode-sheet-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(5, 6, 8, 0.6);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+#episode-sheet-scrim.is-in { opacity: 1; }
+
+#episode-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+  max-height: min(80vh, 560px);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: hsl(215, 9%, 11%);   /* solid: it sits over the animated stars */
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+  border-radius: 16px 16px 0 0;
+  transform: translateY(16px);
+  transition: transform 0.2s ease;
+}
+
+#episode-sheet-scrim.is-in #episode-sheet { transform: none; }
+
+@media (min-width: 769px) {
+  #episode-sheet-scrim { align-items: center; }
+  #episode-sheet {
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 16px;
+    max-height: min(70vh, 560px);
+  }
+}
+
+.episode-sheet__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 0 16px;
+}
+
+.episode-sheet__head h2 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.episode-sheet__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--show-muted-strong);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.episode-sheet__close:hover { background: var(--live-tag-bg); }
+.episode-sheet__close:active { background: var(--live-tag-active-bg); }
+
+.episode-sheet__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 8px 16px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.episode-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+}
+
+button.episode-row { cursor: pointer; transition: background 0.15s ease; }
+button.episode-row:hover { background: var(--live-tag-bg); }
+button.episode-row:active { background: var(--live-tag-active-bg); }
+.episode-row[aria-current="true"] { background: var(--live-tag-hover-bg); }
+
+.episode-row__num {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.episode-row__text { min-width: 0; display: flex; flex-direction: column; }
+.episode-row__name { font-size: 16px; font-weight: 500; line-height: 1.4; }
+.episode-row__sub  { font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.episode-row__time { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--text-secondary); white-space: nowrap; }
+
+.episode-row[aria-current="true"] .episode-row__num,
+.episode-row[aria-current="true"] .episode-row__sub,
+.episode-row[aria-current="true"] .episode-row__time { color: var(--show-muted-strong); }
+
+/* The upcoming episode: not a button, quieter than the rest */
+.episode-row--next {
+  border: 1px dashed var(--border-color);
+  margin-bottom: 8px;
+}
+.episode-row--next .episode-row__name { color: var(--text-secondary); }
+
+@media (prefers-reduced-motion: reduce) {
+  #episode-sheet-scrim, #episode-sheet { transition: none; }
 }
