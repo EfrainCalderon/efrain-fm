@@ -454,21 +454,21 @@
     <!-- Show mode: monthly on-rails episode. Hidden unless body has .mode-show. -->
     <div id="show-view" hidden>
       <div class="show-masthead">
-        <!-- With more than one episode this becomes a button that opens the episode list -->
+        <!-- The label ("EP. 03 // DEC 2026") is a button that opens the episode list once there
+             is more than one episode; until then it is plain text. The facts sit at the right. -->
         <div class="show-edition-row">
-          <div class="show-edition" id="show-edition"></div>
-          <button type="button" class="show-edition-btn" id="show-episodes-btn" hidden aria-haspopup="dialog" aria-controls="episode-sheet">
-            <span class="show-edition-btn__label">Episodes</span>
+          <button type="button" class="show-edition-btn is-static" id="show-episodes-btn" disabled aria-haspopup="dialog" aria-controls="episode-sheet">
+            <span class="show-edition" id="show-edition"></span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-        </div>
-        <div class="show-title-row">
-          <h2 class="show-title" id="show-title"></h2>
           <div class="show-meta">
             <span id="show-count"></span>
             <span class="sep" aria-hidden="true">•</span>
             <span id="show-duration"></span>
           </div>
+        </div>
+        <div class="show-title-row">
+          <h2 class="show-title" id="show-title"></h2>
         </div>
       </div>
       <div class="show-body" id="show-body">

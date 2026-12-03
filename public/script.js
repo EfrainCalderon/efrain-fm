@@ -3083,7 +3083,7 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
   // can press play, then one chat bubble per paragraph typing itself out at Explore's
   // speed. Once a song's messages have been read they simply appear on a return visit.
   const NOTE_START_DELAY = 3500;   // ms before the first message starts
-  const NOTE_GAP         = 1200;   // ms between messages
+  const NOTE_GAP         = 6000;   // ms between messages: time to read one before the next starts
   const NOTE_SPEED       = 20;     // ms per character, same as Explore
 
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -3283,7 +3283,12 @@ function createVoiceEmbed(audioUrl, title = 'Welcome', { controls = false } = {}
     // "Apple Music" spelled out is the longest label; the phone header drops the icon for it
     headerPill.classList.toggle('is-long', service !== 'spotify' && !ON_APPLE_DEVICE);
 
-    episodesBtn.hidden = episodeList.length < 2;
+    // The label is the picker's button once there is more than one episode
+    const canPick = episodeList.length > 1;
+    episodesBtn.disabled = !canPick;
+    episodesBtn.classList.toggle('is-static', !canPick);
+    if (canPick) episodesBtn.setAttribute('aria-label', `Choose an episode, now showing ${editionEl.textContent}`);
+    else episodesBtn.removeAttribute('aria-label');
 
     nextBtn.textContent = nextLabel();
     // The final message is the end state: no footer button under it. The header's

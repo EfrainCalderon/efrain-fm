@@ -1872,11 +1872,7 @@ body.mode-show #show-next-btn {
 }
 
 .show-title-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 2px;
+  margin-top: 8px;   /* the title has its own line, under the label chip and the facts */
 }
 
 .show-title {
@@ -2488,6 +2484,18 @@ body.mode-show.show-picking #show-next-btn {
 
 .show-edition-btn:hover { background: var(--live-tag-hover-bg); }
 .show-edition-btn:active { background: var(--live-tag-active-bg); }
+.show-edition-btn .show-edition { color: inherit; }
+
+/* With a single episode there is nothing to pick: the label is plain text again */
+.show-edition-btn.is-static {
+  padding: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: default;
+  pointer-events: none;
+}
+.show-edition-btn.is-static svg,
+.show-edition-btn.is-static::after { display: none; }
 
 #episode-sheet-scrim {
   position: fixed;
