@@ -3,6 +3,7 @@
 // Run from anywhere; paths resolve from the repository root. No dependencies.
 //
 //   node .claude/skills/new-episode/scripts/episode-tools.js status
+//   node .claude/skills/new-episode/scripts/episode-tools.js playlist <Apple Music playlist url> [list-file]
 //   node .claude/skills/new-episode/scripts/episode-tools.js match <songs.txt | ->
 //   node .claude/skills/new-episode/scripts/episode-tools.js apple "<artist>" "<title>"
 //   node .claude/skills/new-episode/scripts/episode-tools.js spotify <track url or id> [...]
@@ -10,7 +11,7 @@
 //   node .claude/skills/new-episode/scripts/episode-tools.js check <episode id, e.g. 2026-11>
 //   node .claude/skills/new-episode/scripts/episode-tools.js duration <episode id>
 //
-// `apple`, `spotify` and `duration` use the network. Nothing here writes to the project.
+// `playlist`, `apple`, `spotify` and `duration` use the network. Nothing here writes to the project.
 
 const fs = require('fs');
 const path = require('path');
@@ -139,6 +140,44 @@ async function apple(artist, title) {
     console.log(`   ${r.collectionName} (${(r.releaseDate || '').slice(0, 4)})  ${mmss(r.trackTimeMillis)}`);
     console.log(`   https://embed.music.apple.com/us/album/${r.collectionId}?i=${r.trackId}`);
   }
+}
+
+// ── playlist ────────────────────────────────────────────────────────────
+// Reads a public Apple Music playlist page (the track list is embedded in the page as
+// JSON), so Efrain can share the running order as one link. Prints each song's length,
+// the Apple embed URL to store, and a Spotify search link for Efrain to click and copy a
+// share link from (Spotify's search API is not available to this project). If a second
+// argument is given, writes "Artist – Title" lines there, ready for `match`.
+async function playlist(url, listFile) {
+  if (!url || !/^https:\/\/music\.apple\.com\//.test(url)) throw new Error('Usage: playlist <https://music.apple.com/... playlist url> [list-file]');
+  const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+  if (!res.ok) throw new Error(`Apple Music page failed: HTTP ${res.status}. Is the playlist public, and is music.apple.com reachable from this environment?`);
+  const html = await res.text();
+  const data = html.match(/<script[^>]*id="serialized-server-data"[^>]*>(.*?)<\/script>/s);
+  if (!data) throw new Error('Could not find the track list in the page. Ask Efrain to paste the list instead.');
+  const tracks = [];
+  const walk = o => {
+    if (Array.isArray(o)) o.forEach(walk);
+    else if (o && typeof o === 'object') {
+      if (o.artistName && o.title && o.duration && o.contentDescriptor && o.contentDescriptor.url) tracks.push(o);
+      Object.values(o).forEach(walk);
+    }
+  };
+  walk(JSON.parse(data[1]));
+  if (!tracks.length) throw new Error('No tracks found in the page. Ask Efrain to paste the list instead.');
+  const title = (html.match(/<title>(.*?)<\/title>/s) || [])[1] || '';
+  console.log(`${title.replace(/\u200e/g, '').trim()}: ${tracks.length} songs\n`);
+  const lines = [];
+  tracks.forEach((t, i) => {
+    const m = t.contentDescriptor.url.match(/\/album\/[^/]+\/(\d+)\?i=(\d+)/);
+    const label = `${t.artistName} – ${t.title}`;
+    lines.push(label);
+    console.log(`${i + 1}. ${label}  (${mmss(t.duration)})`);
+    if (m) console.log(`   apple:   https://embed.music.apple.com/us/album/${m[1]}?i=${m[2]}`);
+    console.log(`   spotify: https://open.spotify.com/search/${encodeURIComponent(`${t.artistName} ${t.title}`.replace(/\(.*?\)/g, ''))}/tracks`);
+  });
+  if (listFile) fs.writeFileSync(listFile, lines.join('\n') + '\n');
+  console.log('\nTitles may carry "(2025 Remaster)" or similar: that is a different recording from a library copy, so ask Efrain which plays.');
 }
 
 // ── spotify ─────────────────────────────────────────────────────────────
@@ -371,6 +410,7 @@ async function duration(target) {
   const [command, ...args] = process.argv.slice(2);
   try {
     if (command === 'status') status();
+    else if (command === 'playlist') await playlist(args[0], args[1]);
     else if (command === 'match') match(args[0]);
     else if (command === 'apple') await apple(args[0], args[1]);
     else if (command === 'spotify') await spotify(args);
@@ -378,7 +418,7 @@ async function duration(target) {
     else if (command === 'check') check(args[0]);
     else if (command === 'duration') await duration(args[0]);
     else {
-      console.log('Commands: status | match <file or -> | apple "<artist>" "<title>" | spotify <url>... | vocab | check <episode id> | duration <episode id>');
+      console.log('Commands: status | playlist <apple music url> [list-file] | match <file or -> | apple "<artist>" "<title>" | spotify <url>... | vocab | check <episode id> | duration <episode id>');
       process.exitCode = command ? 1 : 0;
     }
   } catch (e) {

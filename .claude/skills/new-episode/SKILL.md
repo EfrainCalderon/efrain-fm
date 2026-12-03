@@ -38,9 +38,10 @@ Start from whatever Efrain gives you and ask only for what is missing, one thing
 time. Much of this you can work out yourself.
 
 From Efrain:
-- **Running order**: songs as artist and title, in order. Years help pick the recording.
-- **Spotify links** for songs not already in the library. You cannot look these up (see
-  "Links" below).
+- **Running order**: best given as an **Apple Music playlist link** (public; see step 2).
+  A pasted list of artist and title, in order, also works. Years help pick the recording.
+- **Spotify links** for songs not already in the library. You cannot look these up, but
+  you hand Efrain one search link per song and they send back the share links (step 3).
 - **Audio files** and where each sits: an introduction, and transmissions "after song N".
 - **Episode title**, usually "Episode 02: Something".
 - **Sign-off text** shown at the end. An intro is normally spoken, not text.
@@ -63,9 +64,25 @@ node .claude/skills/new-episode/scripts/episode-tools.js status
 
 This gives the next episode number, the next free song id, and the existing episodes.
 
-### 2. Match the song list against the library
+### 2. Read the playlist and match it against the library
 
-Save the list as text, one song per line as `Artist – Title (year)`, and run `T match
+If Efrain shares an Apple Music playlist link, read it instead of asking for a typed list:
+
+```bash
+NODE_USE_ENV_PROXY=1 node .claude/skills/new-episode/scripts/episode-tools.js playlist "<playlist url>" /tmp/list.txt
+```
+
+(`NODE_USE_ENV_PROXY=1` is needed in cloud sessions, where Node's `fetch` otherwise ignores
+the proxy.) It prints every song in playlist order with its length, the Apple embed URL to
+store, and a Spotify search link, and writes `Artist – Title` lines to the file you name.
+The playlist order is the show order unless Efrain says otherwise; confirm it. This needs
+`music.apple.com` reachable. If the fetch is refused with a 403 from the agent proxy, the
+environment's network policy blocks it: tell Efrain, and see "Network access" below.
+
+Titles such as "(2025 Remaster)" point at a different recording from an older library copy:
+ask which should play. Then match the list against the library.
+
+Save the list as text if you were not given a playlist, one song per line as `Artist – Title (year)`, and run `T match
 <file>` (or pipe it in with `T match -`). Each line comes back as IN LIBRARY (with id and
 whether both links exist), POSSIBLE MATCH, or NEW.
 
@@ -81,8 +98,13 @@ wrong one can be caught. Apple search returns live takes, remasters and re-recor
 freely, and classical pieces are often credited or spelled unexpectedly; if nothing fits,
 ask Efrain for the link.
 
-**Spotify**: ask Efrain for share links. Spotify's search API needs the app owner to have
-Premium, which Efrain does not, so there is no automatic lookup. Verify what they send
+**Spotify**: the `playlist` command already printed a Spotify search link for every song.
+Give Efrain those as a clickable table (new songs only; skip songs whose library entry
+already has a Spotify link). They open each search, pick the right track, use Share, Copy
+link to song, and paste the links back in order. Do not try to drive a browser or a link
+service for this: a cloud session has no connection to Efrain's browser, the Odesli
+(song.link) API now needs a key, and Spotify's own search needs Premium. Then verify
+what they send
 with `T spotify <link> <link> …`, which prints each track's title, artists and length and
 the embed URL to store. Compare lengths with the Apple pick: a different length usually
 means a different recording or a mono/stereo mismatch, and both services should play the
@@ -236,3 +258,10 @@ Reordering, moving a transmission, swapping a song, or fixing a title are edits 
 episode file followed by steps 7 to 9. Re-run `duration` if a song or audio file changed. Listeners' saved place is stored by position, so
 after a reorder someone mid-episode may land an item away from where they were; mention
 that if the episode has been live for a while.
+
+## Network access (cloud sessions)
+
+The playlist and Apple lookups need `music.apple.com` and `itunes.apple.com`. A cloud
+session's default network policy blocks them (the proxy answers 403). Efrain can allow them
+in the environment's settings (a recent sign-in is needed to edit). Node commands in this
+skill need `NODE_USE_ENV_PROXY=1` there.
